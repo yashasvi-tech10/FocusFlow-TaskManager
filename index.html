@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusFlow | Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                FocusFlow
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-btn active" data-filter="all">
+                    <span>◫</span> Dashboard
+                </button>
+
+                <button class="nav-btn" data-filter="daily">
+                    <span>☀</span> Daily Tasks
+                </button>
+
+                <button class="nav-btn" data-filter="weekly">
+                    <span>▦</span> Weekly Tasks
+                </button>
+
+                <button class="nav-btn" data-filter="monthly">
+                    <span>▤</span> Monthly Tasks
+                </button>
+
+                <button class="nav-btn" data-filter="completed">
+                    <span>✓</span> Completed
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="quote-card">
+                    <span class="quote-icon">✦</span>
+                    <p>Small steps every day lead to big results.</p>
+                    <span class="quote-author">— Keep going</span>
+                </div>
+
+                <p class="sidebar-footer">FOCUSFLOW · 2026</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-text">YOUR PERSONAL WORKSPACE</p>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+
+                <div class="date-display" id="today-date"></div>
+
+            </header>
+
+
+            <!-- STATS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-icon purple">▣</span>
+                    </div>
+
+                    <h2 id="total-tasks">0</h2>
+                    <p class="stat-subtitle">Tasks in your workspace</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <h2 id="completed-tasks">0</h2>
+                    <p class="stat-subtitle">Tasks finished</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+
+                    <h2 id="pending-tasks">0</h2>
+                    <p class="stat-subtitle">Tasks left to do</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Progress</span>
+                        <span class="stat-icon blue">↗</span>
+                    </div>
+
+                    <h2 id="progress-percent">0%</h2>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ADD TASK -->
+            <section class="add-task-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Create a task</h2>
+                        <p>Plan your next step</p>
+                    </div>
+                </div>
+
+                <form id="task-form">
+
+                    <div class="form-row">
+
+                        <input
+                            type="text"
+                            id="task-title"
+                            placeholder="What do you need to do?"
+                            required
+                        >
+
+                        <select id="task-frequency">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-row second-row">
+
+                        <select id="task-category">
+                            <option value="Study">📚 Study</option>
+                            <option value="Coding">💻 Coding</option>
+                            <option value="Personal">🌱 Personal</option>
+                            <option value="Other">✦ Other</option>
+                        </select>
+
+                        <select id="task-priority">
+                            <option value="medium">Medium Priority</option>
+                            <option value="high">High Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+
+                        <input
+                            type="date"
+                            id="task-date"
+                        >
+
+                        <button type="submit" class="add-btn">
+                            + Add Task
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- TASK LIST -->
+            <section class="tasks-section">
+
+                <div class="section-heading task-heading">
+
+                    <div>
+                        <h2 id="task-section-title">Your Tasks</h2>
+                        <p id="task-section-subtitle">
+                            Stay consistent and get things done.
+                        </p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="⌕ Search tasks..."
+                    >
+
+                </div>
+
+
+                <div class="task-list" id="task-list">
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
